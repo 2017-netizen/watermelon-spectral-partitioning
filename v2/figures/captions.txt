@@ -1,0 +1,17 @@
+Figure 1. Peel-thickness treatments and contact spectral acquisition in L600 watermelon. (A) Original peel slice and 5 and 1 mm treatments. Blue dashed lines indicate flesh supports of equal width. (B) Light sources and detector in the contact diffuse-reflectance probe. (C) Pairings of donor peels (P1–P3) and flesh supports (F1–F3) within each batch. Each dot represents one pairing.
+
+Figure 2. Workflow for spectral segmentation based on peel-thickness response and intact-fruit SSC prediction.
+
+Figure 3. Spectral response to peel-thickness treatments. (A) All slice spectra. (B) Treatment means with shading for ±1 standard deviation. (C) Mean absorbance at 5 mm minus mean absorbance at 1 mm. The horizontal gray line indicates zero difference. (D) Standardized response E across the three treatments. Background colors denote the five intervals in Table 2.
+
+Figure 4. Principal component analysis and segmentation of slice spectra. (A) Scores on PC1 and PC2. Crosses mark treatment centroids. (B) Loadings of PC1 and PC2 and normalized weighted contribution of the first three components. (C) BIC and out-of-bag (OOB) reconstruction RMSE by number of intervals. Error bars show standard deviations across 500 bootstrap samples. The dashed line marks the minimum-BIC partition. (D) Normalized response R and the five intervals. Dots and horizontal bars indicate boundary midpoints and central 95% bootstrap ranges.
+
+Figure 5. Out-of-fold R² (A) and RMSE (B) for 288 combinations across the full spectrum and five intervals. Open circles identify combinations for which the absolute difference between mean training and out-of-fold R² did not exceed 0.10. D1 denotes the first derivative. Colors follow the discrete scale above each panel.
+
+Figure 6. Ridge regression across spectral ranges. (A, B) Out-of-fold R² and RMSE. Error bars indicate standard deviations across five repeats. (C) Points and horizontal bars indicate paired RMSE differences and their 95% intervals. The vertical dashed line marks zero difference.
+
+Figure 7. Reference SSC and mean out-of-fold predictions from ridge regression using the full spectrum (A), S4 (B) and S5 (C). Each point is a measurement position. Dashed lines indicate equality. R² and RMSE are the means of the metrics calculated in each of the five repeats.
+
+Figure 8. Sensitivity to S4 boundary changes and full-spectrum wavelength selection. (A, B) Out-of-fold R² and RMSE for ridge regression after expanding or narrowing S4 by 4 or 10 nm at each end. Error bars show standard deviations across five repeats. (C) Selection frequencies over the 25 outer training folds. Background colors identify spectral intervals and the horizontal dashed line marks 50% selection frequency.
+
+Supplementary Figure S1. Natural peel thickness and raw intact-fruit spectra of market watermelons. (A) Mean spectra of the thinner (≤5.85 mm, 36 fruits) and thicker (>5.85 mm, 34 fruits) groups. (B) Absorbance difference, thicker minus thinner. (C) Change in absorbance per millimeter of peel thickness. (D) Partial correlation between thickness and absorbance after adjustment for batch and SSC. (E, F) Enlarged views of S4 and S5 in B and C, respectively. Adjusted curves account for batch and SSC. Vertical dashed lines mark boundaries and gray horizontal lines indicate zero.

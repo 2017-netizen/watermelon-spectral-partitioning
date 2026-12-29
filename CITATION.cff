@@ -1,11 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this code/data release, please cite the archived release."
+message: "If you use this code/data release, please cite version 2.0.0 of the repository."
 title: "Watermelon spectral partitioning and SSC prediction: code and data"
-version: "1.0.0"
-doi: "10.5281/zenodo.22891852"
-date-released: "2026-09-22"
+version: "2.0.0"
 repository-code: "https://github.com/2017-netizen/watermelon-spectral-partitioning"
-url: "https://doi.org/10.5281/zenodo.22891852"
 type: software
 abstract: "MATLAB code and data for spectral partitioning of watermelon peel-thickness response and evaluation of wavelength ranges for soluble solids content prediction."
 authors:
