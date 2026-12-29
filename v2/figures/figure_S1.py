@@ -14,7 +14,7 @@ from PIL import Image
 import numpy as np
 out=Path('out');qa=Path('qa');data=Path('data')
 for p in [out,qa,out/'Figures',out/'Vector']:p.mkdir(exist_ok=True,parents=True)
-mpl.rcParams.update({'font.family':['Times New Roman'],'mathtext.fontset':'stix','font.size':9,'axes.labelsize':9,'axes.titlesize':9.5,'xtick.labelsize':8,'ytick.labelsize':8,'legend.fontsize':8,'axes.linewidth':.7,'xtick.major.width':.6,'ytick.major.width':.6,'xtick.major.size':2.8,'ytick.major.size':2.8,'axes.spines.top':False,'axes.spines.right':False,'legend.frameon':False,'svg.fonttype':'path','pdf.fonttype':42,'savefig.facecolor':'white','figure.facecolor':'white','lines.linewidth':1.1})
+mpl.rcParams.update({'font.family':['Times New Roman'],'mathtext.fontset':'stix','font.size':9,'axes.labelsize':9,'axes.titlesize':9.5,'xtick.labelsize':8,'ytick.labelsize':8,'legend.fontsize':8,'axes.linewidth':2,'xtick.major.width':2,'ytick.major.width':2,'xtick.major.size':2.8,'ytick.major.size':2.8,'axes.spines.top':False,'axes.spines.right':False,'legend.frameon':False,'svg.fonttype':'path','pdf.fonttype':42,'savefig.facecolor':'white','figure.facecolor':'white','lines.linewidth':2,'lines.markeredgewidth':2})
 def read(k):return np.loadtxt(data/(k+'.csv'),delimiter=',')
 gray,teal,red,blue,rust,green,purple,gold='#535f70','#138b8b','#d96b4d','#3f6f8f','#bb6038','#338060','#786198','#b2772c'
 tcols=[gray,teal,red];tname=['Original peel','1 mm','5 mm'];bc=['#79828f','#457aa6','#8260a1',green,gold]
@@ -31,12 +31,12 @@ for k,ax in enumerate(axs.flat):
  for j,(a,z) in enumerate(zip(b,b[1:])):
   if zoom and j<3:continue
   ax.axvspan(a,z,color=bc[j],lw=0,alpha=.07,zorder=-5)
-  if j and (not zoom or j==4):ax.axvline(a,ls='--',color='#9399a0',lw=.55,zorder=-3)
+  if j and (not zoom or j==4):ax.axvline(a,ls='--',color='#9399a0',lw=2,alpha=.38,zorder=-3)
   ax.text((a+z)/2,.977,'S'+str(j+1),transform=ax.get_xaxis_transform(),color=bc[j],ha='center',va='top',weight='bold',size=8.7)
  ax.set_xlim(754 if zoom else 650,950)
  ax.set_xticks([754,780,800,825,850,875,900,925,950] if zoom else np.arange(650,951,50))
  ax.set_xlabel('Wavelength (nm)',labelpad=2)
- ax.axhline(0,lw=.7,color='#92989f',zorder=-1)
+ ax.axhline(0,lw=2,alpha=.52,color='#92989f',zorder=-1)
  ax.set_ylim([(-.28,2.23),(-.045,.166),(-.014,.096),(-.105,.407),(-.027,.039),(-.007,.033)][k])
  ax.set_ylabel(['Mean absorbance','Absorbance difference','Slope (mm$^{-1}$)','Partial correlation','Absorbance difference','Slope (mm$^{-1}$)'][k],labelpad=3)
  if k==0:
@@ -47,8 +47,8 @@ for k,ax in enumerate(axs.flat):
   a=g if k in [1,4] else t
   ax.plot(x,a[:,1],ls='--',color=gray,label='Unadjusted')
   ax.plot(x,a[:,3],color=teal,label='Adjusted')
-  if k<4:ax.legend(loc='upper right',bbox_to_anchor=(1,.85),handlelength=1.5,fontsize=7.6)
-  else:ax.legend(loc='upper left',bbox_to_anchor=(0,.87),handlelength=1.5,fontsize=7.6)
+  if k<4:ax.legend(loc='upper right',bbox_to_anchor=(1,.85),handlelength=1.5,fontsize=8)
+  else:ax.legend(loc='upper left',bbox_to_anchor=(0,.87),handlelength=1.5,fontsize=8)
 for fmt in ('pdf','svg'):fig.savefig(out/'Vector'/('Figure_S1.'+fmt))
 fig.savefig(out/'Figures/Figure_S1.png',dpi=330)
 fig.savefig(Path('qa/print.png'),dpi=600)

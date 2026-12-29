@@ -1,4 +1,4 @@
-Figure 1. Peel-thickness treatments and contact spectral acquisition in L600 watermelon. (A) Original peel slice and 5 and 1 mm treatments. Blue dashed lines indicate flesh supports of equal width. (B) Light sources and detector in the contact diffuse-reflectance probe. (C) Pairings of donor peels (P1–P3) and flesh supports (F1–F3) within each batch. Each dot represents one pairing.
+Figure 1. Peel-thickness treatments and contact spectral acquisition in L600 watermelon. (A) Slice with the original peel attached and slices fitted with 5 or 1 mm of peel. Blue dashed lines indicate flesh supports of equal width. (B) Light sources and detector in the contact diffuse-reflectance probe. (C) Pairings of donor peels (P1–P3) and flesh supports (F1–F3) within each batch. Each dot represents one pairing.
 
 Figure 2. Workflow for spectral segmentation based on peel-thickness response and intact-fruit SSC prediction.
 

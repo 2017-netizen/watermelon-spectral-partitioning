@@ -2,6 +2,9 @@ function scale_check
 load('data.mat','X','s','b','f','t','wl','A','B')
 W=double(wl'>=[650 692 724 754 826]&wl'<=[690 722 752 824 950]);W=W./sum(W);
 N=5000;g=double(t>5.85);C=[double(b==(1:6)),s-mean(s)];
+% Residual SD after regressing absorbance on batch and mean SSC (Table S2-11).
+df = size(C,1) - rank(C);
+assert(df == 63, 'Unexpected residual degrees of freedom for the 70 market fruits.')
 for kk=1:2
  if kk==1,x=t;strata=b;name='slope';else,x=g;strata=b+6*g;name='group';end
  rng(20260817,'twister');H=ones(N+1,70);
@@ -17,7 +20,10 @@ for kk=1:2
   co(j,:)=abs(cr/vx)*W;
   if j==1
    v=readmatrix([name '_test.csv']);assert(max(abs(a(j,:)'-v(:,4)))<1e-8)
-   writematrix([wl',sqrt(vy/62)',(cr./sqrt(vx*vy))'],[name '_residuals.csv'])
+   sdMean = sqrt(vy/df)*W;
+   assert(isequal(round(sdMean,5),[0.03305 0.09197 0.02579 0.00487 0.02221]))
+   fprintf('Residual df: %d. Mean residual SD by interval: ',df); fprintf('%.5f ',sdMean); fprintf('\n');
+   writematrix([wl',sqrt(vy/df)',(cr./sqrt(vx*vy))'],[name '_residuals.csv'])
   end
  end
  assert(max(abs(co-S(:,2:6)),[],'all')<1e-8)

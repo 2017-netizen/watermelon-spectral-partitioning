@@ -1,6 +1,8 @@
 # L600 watermelon spectra and soluble solids prediction
 
-## Version 2.0.0
+## Version 2.0.1
+
+This release corrects the five mean residual standard deviations in Supplementary Table S2-11 and worksheet Supp_S2_11a. The regression of absorbance on batch and mean SSC has 63 residual degrees of freedom (70 fruits minus a design rank of 7). Version 2.0.0 used 62. The correction leaves the spectra, interval boundaries, partial correlations, fitted models and SSC predictions unchanged. The plotting scripts also use larger labels and thicker lines.
 
 Use [v2](v2/) for the revised study. The [data workbook](v2/data/L600_Data_Consolidated_EN.xlsx) contains 402 slice spectra and 359 intact-fruit spectra from 95 fruits. The wavelength grid runs from 650 to 950 nm in steps of 2 nm. The five intervals are S1 (650–690), S2 (692–722), S3 (724–752), S4 (754–824) and S5 (826–950 nm).
 
@@ -27,4 +29,4 @@ The supplied code focuses on these analyses. The workbook also includes addition
 
 ### Citation and terms
 
-Cite this repository and version 2.0.0 using CITATION.cff. The authors' code is covered by the MIT license in LICENSE. Research data are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [data terms](v2/data/LICENSE.txt). Grid288.zip includes the license notices for airPLS and libPLS. Third-party rights remain with their respective authors. Verify the included files against SHA256SUMS.txt before running the scripts.
+Cite this repository and version 2.0.1 using CITATION.cff. The authors' code is covered by the MIT license in LICENSE. Research data are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [data terms](v2/data/LICENSE.txt). Grid288.zip includes the license notices for airPLS and libPLS. Third-party rights remain with their respective authors. Verify the included files against SHA256SUMS.txt before running the scripts.
