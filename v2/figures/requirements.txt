@@ -1,0 +1,5 @@
+matplotlib==3.11.1
+numpy==2.5.2
+fonttools==4.64.0
+Pillow==12.3.0
+PyMuPDF==1.28.2

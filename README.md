@@ -1,68 +1,30 @@
-# Watermelon spectral partitioning and SSC prediction
+# L600 watermelon spectra and soluble solids prediction
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22891852.svg)](https://doi.org/10.5281/zenodo.22891852)
+## Version 2.0.0
 
-MATLAB code and data for **Screening spectral regions with low peel-thickness response for watermelon soluble solids content prediction**.
+Use [v2](v2/) for the revised study. The [data workbook](v2/data/L600_Data_Consolidated_EN.xlsx) contains 402 slice spectra and 359 intact-fruit spectra from 95 fruits. The wavelength grid runs from 650 to 950 nm in steps of 2 nm. The five intervals are S1 (650–690), S2 (692–722), S3 (724–752), S4 (754–824) and S5 (826–950 nm).
 
-## Data and scope
+The [earlier release](https://github.com/2017-netizen/watermelon-spectral-partitioning/releases/tag/v1.0.1) is archived at [Zenodo](https://doi.org/10.5281/zenodo.23369512). The root-level directories 02_Data, 03_Code, docs and tests and the root script run_reproduction.m refer to that earlier workflow. Keep its files separate from the v2 analyses.
 
-- 391 peel-thickness spectra: original peel (99), 1 mm (150), 5 mm (142).
-- 372 SSC spectra from 99 fruits; 151 wavelengths at 2 nm spacing from 650 to 950 nm.
-- Cultivar: L600 (*Citrullus lanatus*). Input and figure/table source data are in `02_Data/L600_Data_Consolidated_EN_V02.xlsx`.
-- Results use record-level splits. Records from the same fruit may cross folds. Preprocessing/regressor choice was made outside the outer validation loop; CARS is fitted on outer training data and is not reselected inside every inner SVR fold. Results are conditional internal estimates, not independent-fruit validation.
-- The workbook does not provide a verified fruit-ID mapping. Record indices identify spectral records and cannot be used to group observations by fruit. SSC record indices <=150 denote the 2025 competition subset (collected on 24 May 2025 at the 37th National Watermelon and Melon Competition) in the original scripts; the remaining indices denote the 2025 market subset.
+### Inputs and validation
 
-## Requirements
+* The identifiers in fruit_map.csv link records in intact.csv to fruits, measurement positions, SSC references, weights and five outer-fold assignments. Match by record ID, which need not be consecutive. For each training subset the weights are rescaled to a mean of one. Validation gives each fruit equal total weight.
+* In inner_folds.csv column 1 contains the record ID. Columns 2–26 are ordered by repeat and then outer fold. A zero marks an outer test record. Values 1–5 indicate the inner validation fold. All observations from a fruit stay together at both levels.
+* predictions.csv contains out-of-fold predictions for each record in each repeat. The six primary ranges are Full and S1 through S5. Expand and Shrink refer to shifts in nm at each end of S4. Two uses the boundaries derived from the two assembled treatments. SSC and its prediction errors are in degrees Brix.
+* market_fruit.csv contains three-position averages for 70 fruits with measured peel thickness. In figures/data/spectra.csv the first column codes original peel (1), 1 mm (2) and 5 mm (3). Subsequent columns are absorbances. Slice records lack individual fruit identifiers. Some fruits contributed to both experiments. Cross-validation evaluates prediction on held-out fruits within the study.
+* The workbook includes the two supplementary table series and the full screening grid. Screening and the common all-wavelength comparison use different tuning grids. The reported processing times are specific to the test computer and exclude acquisition and transfer.
 
-MATLAB R2023b, Statistics and Machine Learning Toolbox, and Signal Processing Toolbox. Some libPLS branches also use `sumsqr` (Deep Learning Toolbox). The original environment is Windows; other systems have not been runtime-tested. Source files use UTF-8 and output filenames retain Chinese labels.
+### Reproduction
 
-Read [dependency instructions](docs/DEPENDENCIES.md) before running. Two external functions, `spxy.m` and `projections_qr.m`, are intentionally not redistributed because their redistribution terms were not available with the supplied copies. Add your lawfully obtained copies to the MATLAB path. Their expected SHA-256 hashes are recorded in `docs/dependency_versions.json`.
+Work in a writable copy. MATLAB R2023b with the Statistics and Machine Learning and Signal Processing toolboxes was used. Parallel refitting also requires the Parallel Computing Toolbox.
 
-## Download and install the two external functions
+1. From v2/analysis, run `matlab -batch "verify_release"`. This recomputes spectral segmentation (500 resamples), absolute absorbance contrasts (5,000 resamples), adjusted intact-fruit associations and the six primary all-wavelength ridge fits. The script checks each prediction against predictions.csv, writes outputs in the working directory and prints RELEASE CHECK PASSED on success. Expected boundary midpoints are 691, 723, 753 and 825 nm.
+2. Extract v2/Grid288.zip to a separate directory. Run `matlab -batch "gcollect"` there to reconstruct rank.csv from saved feature selections and fitted fold results. Verify 288 combinations and 147 meeting the screening criterion. The first 15 columns correspond to figures/data/grid.csv. This step needs no external SPA code.
+3. To refit the regressors with saved feature sets, copy the .m files, licenses, input.mat, pre.mat and pick directory into a fresh directory without runs. Run `matlab -batch "gfit('rf',1);gfit('reg',1);gcollect"`. For a full refit including feature selection, start with the .m files, licenses and input.mat only. Obtain projections_qr.m from the [SPA authors](https://www.ele.ita.br/~kawakami/spa/) in their [gui_spa archive](https://www.ele.ita.br/~kawakami/spa/gui_spa.zip) under the applicable terms and place it in local_dependencies. Run `matlab -batch "grun(1,'local_dependencies')"`. Existing fit blocks are reused, so keep runs from different settings separate. Refitting all combinations can take considerably longer than replaying them.
+4. In v2/figures, use Python 3.12.16 with `python -m pip install -r requirements.txt`, then run `python figures.py` and `python figure_S1.py`. The scripts read the included plot data and save raster and vector graphics to out. Times New Roman was used for the original layout.
 
-The following original-author links were checked on 2026-09-22:
+The supplied code focuses on these analyses. The workbook also includes additional sensitivity analyses and timing summaries. The acquisition application and external SPA implementation are not distributed. The original calibration and validation measurements cannot be reconstructed from the earlier release alone.
 
-| Function | Original code / download | Original method reference |
-| --- | --- | --- |
-| `spxy.m` | [Direct MATLAB source download](https://www.ele.ita.br/~kawakami/spa/spxy.m) from the [authors’ SPA website](https://www.ele.ita.br/~kawakami/spa/) | Galvão et al. (2005), *A method for calibration and validation subset partitioning*, Talanta 67, 736–740. [DOI: 10.1016/j.talanta.2005.03.025](https://doi.org/10.1016/j.talanta.2005.03.025) |
-| `projections_qr.m` | [Original-author ZIP download: gui_spa.zip](https://www.ele.ita.br/~kawakami/spa/gui_spa.zip). Extract the file named `projections_qr.m` from this archive. | Araújo et al. (2001), *The successive projections algorithm for variable selection in spectroscopic multicomponent analysis*, Chemometrics and Intelligent Laboratory Systems 57, 65–73. [DOI: 10.1016/S0169-7439(01)00119-8](https://doi.org/10.1016/S0169-7439(01)00119-8) |
+### Citation and terms
 
-Installation:
-
-1. Save the SPXY link as `spxy.m` (not `spxy.m.txt`). If the browser displays source text, use Save As.
-2. Download and extract `gui_spa.zip`; take `projections_qr.m`. The ZIP does **not** contain `spxy.m`. The homepage’s latest `SPA_GUI.p` is a GUI, not a replacement for these two functions.
-3. Put both files in `03_Code/Dependencies/` for local use, retaining their original headers. These filenames are ignored by this repository’s `.gitignore`; do not add them to a public upload without checking their redistribution terms.
-4. From the repository root, run `run_reproduction('check')`. Use `which spxy -all` and `which projections_qr -all` to identify any conflicting MATLAB path entries.
-
-Downloaded copies matched the research copies after removing whitespace. Byte-level SHA-256 values differ because line endings/whitespace differ; research-file hashes are recorded in `docs/dependency_versions.json`. Verified download hashes:
-
-- `spxy.m`: `1d92cb30097eb3b2d77ea0a6e2ca64bd2c37119a4ec1cba4613c687737e8d911`
-- `projections_qr.m` extracted from the ZIP: `0c0ae9345d51c9bd48e1c0682bcf98ca8216616a28cfcbab9a8bdd22a030e99e`
-
-The [authors’ GUI manual](https://www.ele.ita.br/~kawakami/spa/SPA_GUI_Manual_v3p3.pdf) describes academic/non-commercial use and redistribution of SPA_GUI. This has not been treated as an MIT license or blanket permission for the two standalone research copies. They remain external dependencies.
-
-If the download links become unavailable, use the [original project homepage](https://www.ele.ita.br/~kawakami/spa/) or contact Roberto Kawakami Harrop Galvão through the [ITA faculty directory](https://www.ele.ita.br/) (`kawakami@ita.br`). Request the specific filenames and applicable terms rather than substituting another implementation without validation.
-
-## Run
-
-Open this repository folder as the MATLAB current folder:
-
-```matlab
-run_reproduction('check')         % Input dimensions and small dependency/fit checks
-run_reproduction('segmentation')  % 500 bootstrap resamples; candidate partitions
-run_reproduction('fixed')         % 240 fixed-split candidates
-run_reproduction('refine')        % Full/S3/S4 fine-grid comparisons
-run_reproduction('nested')        % Repeated outer/inner CV, full spectrum and S1-S4
-run_reproduction('boundary')      % Repeated CV for S3 boundary perturbations
-run_reproduction('summaries')     % Requires fixed, refine, nested, boundary outputs
-```
-
-`run_reproduction('all')` runs the analysis stages in that order. Full model fitting can take substantial time. Existing files in `04_Model_results` are overwritten by the corresponding stage. Inputs are not modified. Model outputs and local logs are excluded by `.gitignore`.
-
-The 4-range definitions used for SSC comparisons are fixed in the modeling scripts to the manuscript ranges (650–688, 690–746, 748–826, 828–950 nm). The segmentation stage provides the supporting thickness-only partition evidence; it does not automatically optimize the SSC ranges.
-
-The function `stage2_l600_s3_models` runs `all4test` by default. `smoke` uses the full spectrum and S3 with reduced settings and must not replace manuscript results.
-
-## Citation and reuse
-
-Archived release v1.0.0: [https://doi.org/10.5281/zenodo.22891852](https://doi.org/10.5281/zenodo.22891852). Use `CITATION.cff` or GitHub's **Cite this repository** menu for citation metadata. The manuscript is not represented as published or accepted. Third-party copyrights and licenses remain in force. The authors' own code/documentation use the MIT license (`LICENSE`); data use CC BY 4.0 (`02_Data/LICENSE.txt`).
+Cite this repository and version 2.0.0 using CITATION.cff. The authors' code is covered by the MIT license in LICENSE. Research data are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [data terms](v2/data/LICENSE.txt). Grid288.zip includes the license notices for airPLS and libPLS. Third-party rights remain with their respective authors. Verify the included files against SHA256SUMS.txt before running the scripts.
